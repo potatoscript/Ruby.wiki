@@ -17,6 +17,7 @@
 ### Ruby
 1. Use RailsInstaller `https://railsinstaller.org/` to install Ruby and Rails
 2. Update Ruby and Rails to the latest version
+   - open your command terminate (git bash)
    - Use ruby to install rails type `gem install rails` and it will update the Rails version for you
 
 
