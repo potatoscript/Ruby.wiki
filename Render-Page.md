@@ -27,5 +27,5 @@
 ```ruby
 <%= render 'home/header' %>
 <%= yield %>
-``
+```
 
