@@ -3,3 +3,4 @@
 | -------------| -----|
 | [Setup Ruby and Rails](https://github.com/potatoscript/Ruby/wiki/Setup) | Install the necessary tools for ruby development environment |
 | [Create your First Project](https://github.com/potatoscript/Ruby/wiki/Create-Project) | `rails new projectName` |
+| [Render page](https://github.com/potatoscript/Ruby/wiki/Render-Page) | `<%= render pageName %>` if you take out  `=` it wouldn't show out |
