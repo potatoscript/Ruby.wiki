@@ -9,7 +9,7 @@
 ```ruby
      <div class="container-sm">
       <% if notice %>
-        <% render 'layouts/alerts' %>
+        <% render 'layouts/alert' %>
       <% end %>
       <br/>
       <%= yield %>
