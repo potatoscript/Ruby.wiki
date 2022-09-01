@@ -1,0 +1,1 @@
+- use scaffold to create the CRUD page by typing `rails g scaffold`
