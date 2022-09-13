@@ -25,4 +25,5 @@ test:
 production:
   url: <%= ENV["MY_APP_DATABASE_URL"] %>
 ```
-- Generate the scaffold `rails g scaffold tableName col_name1:string col_name2:string`
+- Generate the scaffold : `rails g scaffold tableName col_name1:string col_name2:string`
+- follow by updating the database: `rails db:migrate`
