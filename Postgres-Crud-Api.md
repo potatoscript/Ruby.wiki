@@ -1,4 +1,5 @@
-- Install the pg driver: `gem install pg`
+- Create a project with postgresql database setting : `rails new projectName --database=postgresql --api`
+- Install the pg driver: `gem install pg` and restart computer if necessary
 - setting at `config>database.yml`
 ```yml
 default: &default
