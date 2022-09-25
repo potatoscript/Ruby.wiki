@@ -66,9 +66,12 @@ reviews = Review.create([
   }
 ])
 ```
+  - run the `seed data` `rails db:seed`
+  - now you go to the console `rails c` and try type `Airline.first` `Airline.count` `Review.count`
+  `airline = Airline.first` follow by `airline.reviews`
+  - next check the avg method working or not via typing `airline.avg_score`
 
-
-
-
+- Create API
+  
 
 
