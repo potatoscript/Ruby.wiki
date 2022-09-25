@@ -78,6 +78,94 @@ reviews = Review.create([
   - create airline serializer type `rails g serializer Airline name image_url slug`
   - create review serializer type `rails g serializer Review title description score airline_id`
      - `Serialization converts an object in memory into a stream of bytes that can be recreated when needed. Serializers in Ruby on Rails convert a given object into a JSON format. Serializers control the particular attributes rendered when an object or model is converted into a JSON format.`
+  - go to `airline_serializer.rb` and add `has_many :reviews` 
+  - now we can test the serializer in the console by typing 
+    - `AirlineSerializer.new(airline)`
+    - AirlineSerializer.new(airline).serialized_json
+    - AirlineSerializer.new(airline).as_json
+  
+  - Setup Routes for the apps
+    - go to routes.rb and add namespace
+      ```ruby
+         root "pages#home"
+         namespace ;api do
+           namespace :v1 do
+              resources :airlines, param: :slug
+              resources :reviews, only: [:create, :destroy]
+           end
+         end
+         get '*path', to: 'pages#home', via :all  #this is to let us using the react router to handle the it
+      ```
+  - create controllers
+    >controllers>api>v1>airlines_controller.rb
+    ```ruby
+       module Api
+          module V1
+            class AirlinesController < ApplicationController
+               # get all the data from the database and render the data using our serializer
+               def index
+                  airlines = Airline.all
+                  # and pass to our serializer
+
+                  render json: AirlineSerializer.new(airlines).serialized_json    
+               end
+
+               def show
+                 airline = Airline.find_by(slug: params[:slug])
+
+                 render json: AirlineSerializer.new(airline).serialized_json   
+               end
+
+               def create
+                 airline = Airline.new(airline_params)
+                
+                 if airline.save
+                    render json: AirlineSerializer.new(airline).serialized_json 
+                 else
+                    render json: { error: airline.error.messages }, status: 422
+                 end
+               end
+  
+               def update
+                 airline = Airline.find_by(slug: params[:slug])
+                
+                 if airline.update(airline_params)
+                    render json: AirlineSerializer.new(airline).serialized_json 
+                 else
+                    render json: { error: airline.error.messages }, status: 422
+                 end
+               end
+
+               def destroy
+                 airline = Airline.find_by(slug: params[:slug])
+                
+                 if airline.destroy
+                    head :no_content
+                 else
+                    render json: { error: airline.error.messages }, status: 422
+                 end
+               end
+  
+               private
+
+               def airline_params
+                 params.require(:airline).permit(:name, :image_url)
+               end
+            end
+          end
+       end        
+    ```
+    >controllers>api>v1>reviews_controller.rb
+    ```ruby
+       module Api
+          module V1
+            class ReviewsController < ApplicationController
+            end
+          end
+       end        
+    ```
+
+
 
 
 
