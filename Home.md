@@ -8,3 +8,4 @@
 | [CRUD Scaffold](https://github.com/potatoscript/Ruby/wiki/CRUD-Scaffold) | Setup Database stuff `rails g scaffold`|
 | [Postgres Full Crud Api](https://github.com/potatoscript/Ruby/wiki/Postgres-Crud-Api) | `rails new projectName --database=postgresql --api`|
 | [Turbo_method](https://github.com/potatoscript/Ruby/wiki/Turbo-Method) | [turbo_method: :delete” doesnt works /](https://discuss.rubyonrails.org/t/guide-v7-0-3-1-link-to-destroy-turbo-method-delete-doesnt-works-ubuntu-22-04/81326)|
+| [React with RubyOnRails](https://github.com/potatoscript/Ruby/wiki/React-RubyOnRails) | React frontend with Ruby on Rails as backend|
