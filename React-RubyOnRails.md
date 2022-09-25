@@ -72,6 +72,14 @@ reviews = Review.create([
   - next check the avg method working or not via typing `airline.avg_score`
 
 - Create API
-  
+  - go to browser and type `fast json api` and look for `github.com/Netflix/fast_jsonapi`
+  - insert this `gem 'fast_jsonapi'` into our `Gemfile`
+  - run `bundle install`
+  - create airline serializer type `rails g serializer Airline name image_url slug`
+  - create review serializer type `rails g serializer Review title description score airline_id`
+     - `Serialization converts an object in memory into a stream of bytes that can be recreated when needed. Serializers in Ruby on Rails convert a given object into a JSON format. Serializers control the particular attributes rendered when an object or model is converted into a JSON format.`
+
+
+
 
 
