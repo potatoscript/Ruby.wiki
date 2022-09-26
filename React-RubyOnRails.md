@@ -107,13 +107,13 @@ reviews = Review.create([
                   airlines = Airline.all
                   # and pass to our serializer
 
-                  render json: AirlineSerializer.new(airlines).serialized_json    
+                  render json: AirlineSerializer.new(airlines, options).serialized_json    
                end
 
                def show
                  airline = Airline.find_by(slug: params[:slug])
 
-                 render json: AirlineSerializer.new(airline).serialized_json   
+                 render json: AirlineSerializer.new(airline, options).serialized_json   
                end
 
                def create
@@ -130,7 +130,7 @@ reviews = Review.create([
                  airline = Airline.find_by(slug: params[:slug])
                 
                  if airline.update(airline_params)
-                    render json: AirlineSerializer.new(airline).serialized_json 
+                    render json: AirlineSerializer.new(airline, options).serialized_json 
                  else
                     render json: { error: airline.error.messages }, status: 422
                  end
@@ -151,6 +151,11 @@ reviews = Review.create([
                def airline_params
                  params.require(:airline).permit(:name, :image_url)
                end
+               
+               def options
+                 @options ||= { include: %i[reviews]}
+               end
+
             end
           end
        end        
@@ -160,11 +165,39 @@ reviews = Review.create([
        module Api
           module V1
             class ReviewsController < ApplicationController
+
+               def create
+                 review = Review.new(review_params)
+
+                 if review.save
+                    render json: RevieｗSerializer.new(review).serialized_json             
+                 else
+                    render json: { error: review.errors.messages }, status: 422
+                 end
+               end
+
+               def destroy
+                 review = Review.find(params[:id])
+
+                 if review.destroy
+                    head :no_content        
+                 else
+                    render json: { error: review.errors.messages }, status: 422
+                 end
+               end
+
+               private
+ 
+               def review_params
+                 params.require(:review).permit(:title, :description, :score, :airline_id)
+               end
+
             end
           end
        end        
     ```
-
+- Test the API in the postman
+   `GET http://localhost:3000/api/v1/airlines.json`
 
 
 
